@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Lista de Viajes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+	<div th:replace="fragments/menu :: menu"></div>
+<div class="container mt-5">
+    <h2 class="text-center mb-4">🌎 Lista de Viajes</h2>
+	<a href="/trips/new" class="btn btn-success ">
+	    Agregar Viaje
+	</a>
+	<div th:if="${msg != null}" class="alert alert-success mt-3" th:text="${msg}"></div>
+	
+
+    <table class="table table-bordered table-hover shadow">
+        <thead class="table-dark">
+			<tr>
+			                <th>ID</th>
+			                <th>Destino</th>
+			                <th>Precio</th>
+			                <th>Días</th>
+			                <th>Categoría</th>
+			                <th>Fecha</th>
+			                <th>Descripción</th>
+							<th>Imagen</th>
+							<th>Destacado</th>
+			                <th>Acciones</th>
+			            </tr>
+        </thead>
+
+		<tbody>
+		    <tr th:each="trip : ${viajes}">
+		        <td th:text="${trip.id}"></td>
+		        <td th:text="${trip.destino}"></td>
+		        <td th:text="${trip.precio}"></td>
+		        <td th:text="${trip.duracionDias}"></td>
+		        <td th:text="${trip.categoria != null ? trip.categoria.nombre : 'Sin categoría'}"></td>
+		        <td th:text="${trip.fecha}"></td>
+			<td th:utext="${trip.descripcion}"></td>
+		      
+		        <td>
+		            <img th:src="@{'/images/' + ${trip.imagen}}" 
+		                 width="175" 
+		                 class="img-thumbnail">
+		        </td>
+
+		        <td th:text="${trip.destacado}"></td>
+
+		        <td>
+		            <a th:href="@{/trips/view/{id}(id=${trip.id})}" class="btn btn-info btn-sm">Ver</a>
+		            <a th:href="@{/trips/edit/{id}(id=${trip.id})}" class="btn btn-warning btn-sm">Editar</a>
+		            <a th:href="@{/trips/delete/{id}(id=${trip.id})}"
+		               class="btn btn-danger btn-sm"
+		               onclick="return confirm('¿Seguro que deseas eliminar este viaje?');">
+		               Eliminar
+		            </a>
+		        </td>
+		    </tr>
+		</tbody>
+		 </table>
+		</div>  <!-- 👈 cierra el container -->
+
+		<div th:replace="fragments/footer :: footer"></div> 
+
+		</body>
+		</html>
+		
+</html>

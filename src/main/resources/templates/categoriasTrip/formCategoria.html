@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Crear Categoría</title>
+</head>
+<body>
+	<div th:replace="fragments/menu :: menu"></div>
+    <h1>Crear Nueva Categoría</h1>
+    <form th:action="@{/categoriasTrip/save}" method="post">
+        <label for="nombre">Nombre:</label>
+        <input type="text" id="nombre" name="nombre" required>
+        <button type="submit">Guardar</button>
+    </form>
+    <a th:href="@{/categoriasTrip}">Volver a la lista</a>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>
